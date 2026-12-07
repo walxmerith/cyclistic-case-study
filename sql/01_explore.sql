@@ -7,9 +7,11 @@
 
 -- 0. A view over all 12 files, so later queries can use a short name.
 --    Lives only while the clickhouse local session is open.
+--    _file is listed explicitly: virtual columns are not included in SELECT *,
+--    so without it queries on the view fail with "Unknown identifier _file".
 
-CREATE VIEW trips AS
-SELECT *
+CREATE OR REPLACE VIEW trips AS
+SELECT *, _file
 FROM file('/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/raw/*.csv', CSVWithNames);
 
 

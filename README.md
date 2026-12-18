@@ -25,13 +25,14 @@ SQL в ClickHouse (clickhouse local читает CSV напрямую).
 - Загрузил данные в таблицу ClickHouse (MergeTree): запросы стали примерно в 48 раз быстрее, чем при чтении CSV (0,14 сек вместо 6,8), данные занимают в 5,6 раза меньше места: [sql/04_load.sql](sql/04_load.sql).
 - Нашёл и посчитал проблемы в данных до очистки: отрицательная длительность из-за перевода часов, ложные старты короче минуты (только у электровелосипедов), невозвращённые велосипеды с «поездками» дольше суток без координат конца, округлённые координаты у всех поездок без станции: [sql/05_problems.sql](sql/05_problems.sql).
 - Очистил данные: 7 правил, убрано 165 282 строки (2,63%), осталось 6 129 169 поездок; добавил длительность, день недели, час и месяц. Журнал очистки и проверки: [docs/03_process.md](docs/03_process.md), запрос: [sql/06_clean.sql](sql/06_clean.sql).
+- Анализ, блок 1 — когда катаются: казуалы в 10,8 раза чаще катаются летом, чем зимой (подписчики в 3,9 раза), и делают 37,6% поездок в выходные (подписчики 23,7%). У подписчиков два будничных пика, в 8:00 и 17:00; у казуалов только вечерний: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql).
 
 ## Что дальше
 - Анализ по гипотезам: месяцы, дни недели, часы, длительность, тип велосипеда, станции.
 - Визуализации и выводы для маркетинга.
 
 ## Структура
-- `docs/` — описание задачи, данных и очистки
+- `docs/` — описание задачи, данных, очистки и анализа
 - `sql/` — запросы
 
 ---
@@ -61,11 +62,12 @@ SQL in ClickHouse (clickhouse local reads the CSV files directly).
 - Loaded the data into a ClickHouse MergeTree table: queries became about 48 times faster than reading the CSV (0.14 sec instead of 6.8), and the data takes 5.6 times less space: [sql/04_load.sql](sql/04_load.sql).
 - Found and counted data problems before cleaning: negative durations caused by the clock change, false starts under one minute (e-bikes only), unreturned bikes with 24-hour-plus "rides" and no end coordinates, rounded coordinates for every ride without a station: [sql/05_problems.sql](sql/05_problems.sql).
 - Cleaned the data: 7 rules, 165,282 rows removed (2.63%), 6,129,169 rides left; added ride length, day of week, hour and month. Cleaning log and checks (in Russian): [docs/03_process.md](docs/03_process.md), query: [sql/06_clean.sql](sql/06_clean.sql).
+- Analysis, part 1 — when people ride: casual riders ride 10.8 times more in summer than in winter (members 3.9 times) and make 37.6% of their rides at weekends (members 23.7%). Members have two weekday peaks, 8 a.m. and 5 p.m.; casual riders only the evening one: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql).
 
 ## Next
 - Analysis by hypotheses: months, weekdays, hours, ride length, bike type, stations.
 - Visualizations and conclusions for marketing.
 
 ## Structure
-- `docs/` — problem statement, data description and cleaning log
+- `docs/` — problem statement, data description, cleaning log and analysis
 - `sql/` — queries

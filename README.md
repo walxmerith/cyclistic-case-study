@@ -22,6 +22,7 @@ SQL в ClickHouse (clickhouse local читает CSV напрямую).
 - Поиск дублей по `ride_id`: 35 повторяющихся номеров поездок, все на стыке файлов за апрель и май 2026. Копии полностью совпадают, при очистке оставлю по одной: [sql/02_duplicates.sql](sql/02_duplicates.sql).
 - Проверил типы столбцов и категории: даты прочитались как даты, в типах велосипеда и пользователя нет лишних значений. Подписчики дают 64% поездок, электровелосипеды — 72%. У поездок без станции координаты округлены примерно до 1 км: [sql/03_columns.sql](sql/03_columns.sql).
 - Описал источник данных, лицензию и ограничения, проверил данные по ROCCC: [docs/02_prepare.md](docs/02_prepare.md).
+- Загрузил данные в таблицу ClickHouse (MergeTree): запросы стали примерно в 48 раз быстрее, чем при чтении CSV (0,14 сек вместо 6,8), данные занимают в 5,6 раза меньше места: [sql/04_load.sql](sql/04_load.sql).
 
 ## Что дальше
 - Очистка данных с отчётом и журналом изменений.
@@ -56,6 +57,7 @@ SQL in ClickHouse (clickhouse local reads the CSV files directly).
 - Duplicate check on `ride_id`: 35 repeated ride IDs, all on the April/May 2026 file boundary. The copies are identical; I will keep one of each during cleaning: [sql/02_duplicates.sql](sql/02_duplicates.sql).
 - Checked column types and categories: dates were read as dates, bike and rider types have no stray values. Members make 64% of rides, e-bikes 72%. Rides without a station have coordinates rounded to about 1 km: [sql/03_columns.sql](sql/03_columns.sql).
 - Described the data source, license and limitations, checked the data against ROCCC (in Russian): [docs/02_prepare.md](docs/02_prepare.md).
+- Loaded the data into a ClickHouse MergeTree table: queries became about 48 times faster than reading the CSV (0.14 sec instead of 6.8), and the data takes 5.6 times less space: [sql/04_load.sql](sql/04_load.sql).
 
 ## Next
 - Data cleaning with a cleaning report and change log.

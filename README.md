@@ -23,14 +23,15 @@ SQL в ClickHouse (clickhouse local читает CSV напрямую).
 - Проверил типы столбцов и категории: даты прочитались как даты, в типах велосипеда и пользователя нет лишних значений. Подписчики дают 64% поездок, электровелосипеды — 72%. У поездок без станции координаты округлены примерно до 1 км: [sql/03_columns.sql](sql/03_columns.sql).
 - Описал источник данных, лицензию и ограничения, проверил данные по ROCCC: [docs/02_prepare.md](docs/02_prepare.md).
 - Загрузил данные в таблицу ClickHouse (MergeTree): запросы стали примерно в 48 раз быстрее, чем при чтении CSV (0,14 сек вместо 6,8), данные занимают в 5,6 раза меньше места: [sql/04_load.sql](sql/04_load.sql).
+- Нашёл и посчитал проблемы в данных до очистки: отрицательная длительность из-за перевода часов, ложные старты короче минуты (только у электровелосипедов), невозвращённые велосипеды с «поездками» дольше суток без координат конца, округлённые координаты у всех поездок без станции: [sql/05_problems.sql](sql/05_problems.sql).
+- Очистил данные: 7 правил, убрано 165 282 строки (2,63%), осталось 6 129 169 поездок; добавил длительность, день недели, час и месяц. Журнал очистки и проверки: [docs/03_process.md](docs/03_process.md), запрос: [sql/06_clean.sql](sql/06_clean.sql).
 
 ## Что дальше
-- Очистка данных с отчётом и журналом изменений.
 - Анализ по гипотезам: месяцы, дни недели, часы, длительность, тип велосипеда, станции.
 - Визуализации и выводы для маркетинга.
 
 ## Структура
-- `docs/` — описание задачи и данных
+- `docs/` — описание задачи, данных и очистки
 - `sql/` — запросы
 
 ---
@@ -58,12 +59,13 @@ SQL in ClickHouse (clickhouse local reads the CSV files directly).
 - Checked column types and categories: dates were read as dates, bike and rider types have no stray values. Members make 64% of rides, e-bikes 72%. Rides without a station have coordinates rounded to about 1 km: [sql/03_columns.sql](sql/03_columns.sql).
 - Described the data source, license and limitations, checked the data against ROCCC (in Russian): [docs/02_prepare.md](docs/02_prepare.md).
 - Loaded the data into a ClickHouse MergeTree table: queries became about 48 times faster than reading the CSV (0.14 sec instead of 6.8), and the data takes 5.6 times less space: [sql/04_load.sql](sql/04_load.sql).
+- Found and counted data problems before cleaning: negative durations caused by the clock change, false starts under one minute (e-bikes only), unreturned bikes with 24-hour-plus "rides" and no end coordinates, rounded coordinates for every ride without a station: [sql/05_problems.sql](sql/05_problems.sql).
+- Cleaned the data: 7 rules, 165,282 rows removed (2.63%), 6,129,169 rides left; added ride length, day of week, hour and month. Cleaning log and checks (in Russian): [docs/03_process.md](docs/03_process.md), query: [sql/06_clean.sql](sql/06_clean.sql).
 
 ## Next
-- Data cleaning with a cleaning report and change log.
 - Analysis by hypotheses: months, weekdays, hours, ride length, bike type, stations.
 - Visualizations and conclusions for marketing.
 
 ## Structure
-- `docs/` — problem statement and data description
+- `docs/` — problem statement, data description and cleaning log
 - `sql/` — queries

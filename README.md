@@ -20,6 +20,8 @@ SQL в ClickHouse (clickhouse local читает CSV напрямую).
 - Разведка данных: сколько строк в файлах, как поездки распределены по месяцам. Пик в июле, минимум в январе: в январе поездок в 6,3 раза меньше, чем в июле. [sql/01_explore.sql](sql/01_explore.sql).
 - Нашёл расхождения в разбивке файлов по месяцам: часть файлов разбита по дате окончания поездки, часть по дате начала.
 - Поиск дублей по `ride_id`: 35 повторяющихся номеров поездок, все на стыке файлов за апрель и май 2026. Копии полностью совпадают, при очистке оставлю по одной: [sql/02_duplicates.sql](sql/02_duplicates.sql).
+- Проверил типы столбцов и категории: даты прочитались как даты, в типах велосипеда и пользователя нет лишних значений. Подписчики дают 64% поездок, электровелосипеды — 72%. У поездок без станции координаты округлены примерно до 1 км: [sql/03_columns.sql](sql/03_columns.sql).
+- Описал источник данных, лицензию и ограничения, проверил данные по ROCCC: [docs/02_prepare.md](docs/02_prepare.md).
 
 ## Что дальше
 - Очистка данных с отчётом и журналом изменений.
@@ -27,7 +29,7 @@ SQL в ClickHouse (clickhouse local читает CSV напрямую).
 - Визуализации и выводы для маркетинга.
 
 ## Структура
-- `docs/` — описание задачи
+- `docs/` — описание задачи и данных
 - `sql/` — запросы
 
 ---
@@ -52,6 +54,8 @@ SQL in ClickHouse (clickhouse local reads the CSV files directly).
 - Data exploration: row counts per file, rides per month. Peak in July, lowest in January: January has 6.3 times fewer rides than July. [sql/01_explore.sql](sql/01_explore.sql).
 - Found inconsistent monthly file splits: some files are split by ride end date, others by start date.
 - Duplicate check on `ride_id`: 35 repeated ride IDs, all on the April/May 2026 file boundary. The copies are identical; I will keep one of each during cleaning: [sql/02_duplicates.sql](sql/02_duplicates.sql).
+- Checked column types and categories: dates were read as dates, bike and rider types have no stray values. Members make 64% of rides, e-bikes 72%. Rides without a station have coordinates rounded to about 1 km: [sql/03_columns.sql](sql/03_columns.sql).
+- Described the data source, license and limitations, checked the data against ROCCC (in Russian): [docs/02_prepare.md](docs/02_prepare.md).
 
 ## Next
 - Data cleaning with a cleaning report and change log.
@@ -59,5 +63,5 @@ SQL in ClickHouse (clickhouse local reads the CSV files directly).
 - Visualizations and conclusions for marketing.
 
 ## Structure
-- `docs/` — problem statement
+- `docs/` — problem statement and data description
 - `sql/` — queries

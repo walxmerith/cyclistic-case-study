@@ -16,7 +16,7 @@ Cyclistic — вымышленный сервис проката велосип�
 - **SQL (ClickHouse)** — загрузка, очистка и все расчёты по 6 млн поездок.
 - **Python (pandas, matplotlib, SciPy)** — сверка с SQL, распределение длительности, проверка значимости, графики.
 - **Google Sheets / Excel** — калькулятор окупаемости подписки.
-- Дальше: **Power BI** (дашборд).
+- **Power BI** — дашборд на витринах данных из ClickHouse.
 
 ## Что сделано
 - Поставил задачу, определил метрики и гипотезы: [docs/01_ask.md](docs/01_ask.md).
@@ -34,6 +34,7 @@ Cyclistic — вымышленный сервис проката велосип�
 - Анализ, блок 3 — где катаются: казуалы стартуют у озера, пирса и музеев, подписчики — в деловом центре; в топ-20 общих станций только 6. Топ-10 станций казуалов дают 11,5% их поездок, у подписчиков — 6,2%: казуалов проще поймать в немногих точках. Лучшая точка для рекламы — Navy Pier (65,9 тыс. поездок, 76% казуалов): [docs/04_analyze.md](docs/04_analyze.md), [sql/09_where.sql](sql/09_where.sql).
 - Анализ, блок 4 — «будущие подписчики»: 20,3% поездок казуалов (438 тыс.) похожи на дорогу на работу — будни, час пик, до 20 минут. Зимой таких поездок 28%: остаются местные. 8 из 10 их стартовых станций — в деловом центре, среди топовых станций подписчиков: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 - Анализ, блок 5 — экономика подписки: калькулятор окупаемости в [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ) (копия — [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)). «Рабочему» казуалу на электро подписка окупается за 46 поездок в год (около 1,5 в неделю) и экономит около $800 за сезон: [docs/04_analyze.md](docs/04_analyze.md), [sql/11_economics.sql](sql/11_economics.sql).
+- Дашборд, часть 1: собрал в ClickHouse четыре витрины для Power BI (16 тыс. строк вместо 6 млн, суммы сходятся), построил модель «звезда» со справочниками групп и велосипедов: [docs/05_share.md](docs/05_share.md), [sql/12_marts.sql](sql/12_marts.sql).
 
 ![Распределение длительности поездок](images/ride_duration.png)
 ![Часы поездок в будни](images/weekday_hours.png)
@@ -47,6 +48,7 @@ Cyclistic — вымышленный сервис проката велосип�
 - `notebooks/` — Jupyter-ноутбуки на Python
 - `images/` — графики
 - `excel/` — калькулятор окупаемости подписки
+- `powerbi/` — дашборд Power BI; витрины для него — в `data/powerbi/`
 
 ---
 
@@ -66,7 +68,7 @@ Real trip data from the Divvy city bike system: 12 monthly files, November 2025 
 - **SQL (ClickHouse)** — loading, cleaning and all calculations on 6 million rides.
 - **Python (pandas, matplotlib, SciPy)** — cross-check with SQL, ride duration distribution, significance test, charts.
 - **Google Sheets / Excel** — membership break-even calculator.
-- Next: **Power BI** (dashboard).
+- **Power BI** — dashboard on data marts built in ClickHouse.
 
 ## Done so far
 - Defined the task, metrics and hypotheses: [docs/01_ask.md](docs/01_ask.md).
@@ -84,6 +86,7 @@ Real trip data from the Divvy city bike system: 12 monthly files, November 2025 
 - Analysis, part 3 — where people ride: casual riders start at the lakefront, the pier and museums, members in the business district; only 6 stations are in the top 20 of both. The top 10 casual stations give 11.5% of casual rides vs 6.2% for members: casual riders are easier to reach at a few places. Best spot for ads: Navy Pier (65.9k rides, 76% casual): [docs/04_analyze.md](docs/04_analyze.md), [sql/09_where.sql](sql/09_where.sql).
 - Analysis, part 4 — "future members": 20.3% of casual rides (438k) look like commuting — weekdays, rush hours, up to 20 minutes. In winter the share is 28%: locals remain. 8 of their top 10 start stations are in the business district, among the members' top stations: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 - Analysis, part 5 — membership economics: break-even calculator in [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ) (copy: [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)). For a commuting casual rider on an e-bike, the membership pays off after 46 rides a year (about 1.5 a week) and saves about $800 a season: [docs/04_analyze.md](docs/04_analyze.md), [sql/11_economics.sql](sql/11_economics.sql).
+- Dashboard, part 1: built four data marts in ClickHouse for Power BI (16k rows instead of 6 million, totals match) and a star-schema model with rider and bike dimensions: [docs/05_share.md](docs/05_share.md), [sql/12_marts.sql](sql/12_marts.sql).
 
 
 ## Next
@@ -95,3 +98,4 @@ Real trip data from the Divvy city bike system: 12 monthly files, November 2025 
 - `notebooks/` — Python Jupyter notebooks
 - `images/` — charts
 - `excel/` — membership break-even calculator
+- `powerbi/` — Power BI dashboard; its data marts are in `data/powerbi/`

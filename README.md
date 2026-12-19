@@ -31,12 +31,12 @@ Cyclistic — вымышленный сервис проката велосип�
 - Анализ, блок 2 — как катаются: медиана поездки казуала 11,1 мин против 8,7 у подписчиков, поездок дольше 30 минут у казуалов в 2,5 раза больше, «по кругу» они катаются в 3,4 раза чаще. Нашёл, что фильтр Divvy для поездок короче минуты сработал только на классических велосипедах: [docs/04_analyze.md](docs/04_analyze.md), [sql/08_how.sql](sql/08_how.sql).
 - Анализ на Python: числа совпали с SQL; разница в длительности статистически значима (тест Манна–Уитни), но умеренная — случайная поездка казуала дольше случайной поездки подписчика в 59% пар; разница медиан 2,4 мин (95% ДИ 2,40–2,43, бутстрап): [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb).
 - Анализ, блок 3 — где катаются: казуалы стартуют у озера, пирса и музеев, подписчики — в деловом центре; в топ-20 общих станций только 6. Топ-10 станций казуалов дают 11,5% их поездок, у подписчиков — 6,2%: казуалов проще поймать в немногих точках. Лучшая точка для рекламы — Navy Pier (65,9 тыс. поездок, 76% казуалов): [docs/04_analyze.md](docs/04_analyze.md), [sql/09_where.sql](sql/09_where.sql).
+- Анализ, блок 4 — «будущие подписчики»: 20,3% поездок казуалов (438 тыс.) похожи на дорогу на работу — будни, час пик, до 20 минут. Зимой таких поездок 28%: остаются местные. 8 из 10 их стартовых станций — в деловом центре, среди топовых станций подписчиков: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 
 ![Распределение длительности поездок](images/ride_duration.png)
 ![Часы поездок в будни](images/weekday_hours.png)
 
 ## Что дальше
-- Сегмент «будущих подписчиков»: казуалы, которые ездят как местные (будни, часы пик, деловые районы).
 - Экономика подписки: калькулятор окупаемости в Excel.
 - Дашборд в Power BI, презентация и рекомендации для маркетинга.
 
@@ -79,10 +79,10 @@ Real trip data from the Divvy city bike system: 12 monthly files, November 2025 
 - Analysis, part 2 — how people ride: median casual ride 11.1 min vs 8.7 for members, 2.5 times more rides over 30 minutes, 3.4 times more round trips. Found that Divvy's filter for trips under a minute worked only for classic bikes: [docs/04_analyze.md](docs/04_analyze.md), [sql/08_how.sql](sql/08_how.sql).
 - Analysis in Python: numbers match SQL; the duration difference is statistically significant (Mann-Whitney U test) but moderate — a random casual ride is longer than a random member ride in 59% of pairs; median difference 2.4 min (95% CI 2.40–2.43, bootstrap): [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb).
 - Analysis, part 3 — where people ride: casual riders start at the lakefront, the pier and museums, members in the business district; only 6 stations are in the top 20 of both. The top 10 casual stations give 11.5% of casual rides vs 6.2% for members: casual riders are easier to reach at a few places. Best spot for ads: Navy Pier (65.9k rides, 76% casual): [docs/04_analyze.md](docs/04_analyze.md), [sql/09_where.sql](sql/09_where.sql).
+- Analysis, part 4 — "future members": 20.3% of casual rides (438k) look like commuting — weekdays, rush hours, up to 20 minutes. In winter the share is 28%: locals remain. 8 of their top 10 start stations are in the business district, among the members' top stations: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 
 
 ## Next
-- The "future members" segment: casual riders who ride like locals (weekdays, rush hours, business districts).
 - Membership economics: break-even calculator in Excel.
 - Power BI dashboard, presentation and recommendations for marketing.
 

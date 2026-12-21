@@ -2,7 +2,7 @@
 
 *English version below.*
 
-Учебный проект: итоговая работа (капстоун) курса Google Data Analytics. **Статус: в работе.**
+Учебный проект: итоговая работа (капстоун) курса Google Data Analytics. **Статус: финальный этап — дашборд готов, презентация в работе.**
 
 ## Задача
 Cyclistic — вымышленный сервис проката велосипедов в Чикаго. Директор по маркетингу хочет перевести казуальных клиентов (разовые поездки и дневные пропуски) в годовые подписчики. Чтобы спланировать кампанию, нужно понять, чем казуалы и подписчики отличаются в использовании велосипедов за последние 12 месяцев: когда катаются, как долго, на чём, где, и какая часть поездок казуалов похожа на поездки подписчиков на работу.
@@ -10,7 +10,7 @@ Cyclistic — вымышленный сервис проката велосип�
 Подробная постановка, метрики, гипотезы и ограничения: [docs/01_ask.md](docs/01_ask.md).
 
 ## Данные
-Настоящие данные поездок городской системы Divvy: 12 месячных файлов, ноябрь 2025 — октябрь 2026, около 6,3 млн строк. Сами CSV-файлы в репозиторий не входят.
+Настоящие данные поездок городской системы Divvy: 12 месячных файлов, ноябрь 2025 — октябрь 2026, около 6,h3 млн строк. Сами CSV-файлы в репозиторий не входят.
 
 ## Инструменты
 - **SQL (ClickHouse)** — загрузка, очистка и все расчёты по 6 млн поездок.
@@ -63,7 +63,7 @@ Cyclistic — вымышленный сервис проката велосип�
 
 # Cyclistic: how casual riders differ from members
 
-Google Data Analytics capstone project. **Status: work in progress.**
+Google Data Analytics capstone project. **Status: final stage — the dashboard is ready, the presentation is in progress.**
 
 ## Task
 Cyclistic is a fictional bike-share company in Chicago. The marketing director wants to convert casual riders (single rides and day passes) into annual members. To plan the campaign, I need to find out how casual riders and members use the bikes differently over the last 12 months: when they ride, for how long, on what, where, and what share of casual rides looks like a member's commute.

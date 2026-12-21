@@ -35,12 +35,21 @@ Cyclistic — вымышленный сервис проката велосип�
 - Анализ, блок 4 — «будущие подписчики»: 20,3% поездок казуалов (438 тыс.) похожи на дорогу на работу — будни, час пик, до 20 минут. Зимой таких поездок 28%: остаются местные. 8 из 10 их стартовых станций — в деловом центре, среди топовых станций подписчиков: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 - Анализ, блок 5 — экономика подписки: калькулятор окупаемости в [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ) (копия — [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)). «Рабочему» казуалу на электро подписка окупается за 46 поездок в год (около 1,5 в неделю) и экономит около $800 за сезон: [docs/04_analyze.md](docs/04_analyze.md), [sql/11_economics.sql](sql/11_economics.sql).
 - Дашборд, часть 1: собрал в ClickHouse четыре витрины для Power BI (16 тыс. строк вместо 6 млн, суммы сходятся), построил модель «звезда» со справочниками групп и велосипедов: [docs/05_share.md](docs/05_share.md), [sql/12_marts.sql](sql/12_marts.sql).
+- Дашборд в Power BI: две страницы — чем казуалы отличаются от подписчиков и кого из них переводить в подписку. Тёмная тема, меры DAX, все числа сверены с SQL: [powerbi/cyclistic_dashboard.pbix](powerbi/cyclistic_dashboard.pbix), [PDF](powerbi/cyclistic_dashboard.pdf), [docs/05_share.md](docs/05_share.md).
+
+![Дашборд Cyclistic: обзор](images/dashboard_overview.png)
+
+*Обзор. Казуалы катаются сезоннее и чаще в выходные, их поездки длиннее. У подписчиков два будничных пика — 8:00 и 17:00, у казуалов только вечерний.*
+
+![Дашборд Cyclistic: кого переводить в подписку](images/dashboard_target.png)
+
+*Кого переводить в подписку. Каждая пятая поездка казуала похожа на дорогу на работу, такие поездки начинаются в деловом центре. Подписка окупается за 30–48 поездок в год.*
 
 ![Распределение длительности поездок](images/ride_duration.png)
 ![Часы поездок в будни](images/weekday_hours.png)
 
 ## Что дальше
-- Дашборд в Power BI, презентация и рекомендации для маркетинга.
+- Презентация и три рекомендации для маркетинга.
 
 ## Структура
 - `docs/` — описание задачи, данных, очистки и анализа
@@ -87,10 +96,11 @@ Real trip data from the Divvy city bike system: 12 monthly files, November 2025 
 - Analysis, part 4 — "future members": 20.3% of casual rides (438k) look like commuting — weekdays, rush hours, up to 20 minutes. In winter the share is 28%: locals remain. 8 of their top 10 start stations are in the business district, among the members' top stations: [docs/04_analyze.md](docs/04_analyze.md), [sql/10_segment.sql](sql/10_segment.sql).
 - Analysis, part 5 — membership economics: break-even calculator in [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ) (copy: [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)). For a commuting casual rider on an e-bike, the membership pays off after 46 rides a year (about 1.5 a week) and saves about $800 a season: [docs/04_analyze.md](docs/04_analyze.md), [sql/11_economics.sql](sql/11_economics.sql).
 - Dashboard, part 1: built four data marts in ClickHouse for Power BI (16k rows instead of 6 million, totals match) and a star-schema model with rider and bike dimensions: [docs/05_share.md](docs/05_share.md), [sql/12_marts.sql](sql/12_marts.sql).
+- Power BI dashboard: two pages — how casual riders differ from members and which of them to convert. Dark theme, DAX measures, every number checked against SQL: [powerbi/cyclistic_dashboard.pbix](powerbi/cyclistic_dashboard.pbix), [PDF](powerbi/cyclistic_dashboard.pdf), [docs/05_share.md](docs/05_share.md) (screenshots above).
 
 
 ## Next
-- Power BI dashboard, presentation and recommendations for marketing.
+- Presentation and three recommendations for marketing.
 
 ## Structure
 - `docs/` — problem statement, data description, cleaning log and analysis

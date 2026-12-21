@@ -1,0 +1,174 @@
+{
+  "name": "Cyclistic Night",
+
+  "dataColors": ["#F47230", "#3B8BEB", "#9CA3AF", "#FBBF24", "#34D399", "#A78BFA", "#F472B6", "#60A5FA"],
+
+  "background": "#17171A",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#F47230",
+
+  "good": "#34D399",
+  "neutral": "#FBBF24",
+  "bad": "#F87171",
+  "minimum": "#3B8BEB",
+  "center": "#26262B",
+  "maximum": "#F47230",
+
+  "textClasses": {
+    "callout": {
+      "fontFace": "'DM Sans SemiBold', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 30,
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontFace": "'DM Sans Medium', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 13,
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontFace": "'DM Sans Medium', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 11,
+      "color": "#D4D4D8"
+    },
+    "label": {
+      "fontFace": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+      "fontSize": 10,
+      "color": "#9CA3AF"
+    }
+  },
+
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#17171A" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#26262B" } }, "radius": 16 }],
+        "title": [{
+          "show": true,
+          "fontColor": { "solid": { "color": "#FFFFFF" } },
+          "fontSize": 13,
+          "fontFamily": "'DM Sans Medium', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+          "alignment": "left"
+        }],
+        "subTitle": [{ "show": false }],
+        "categoryAxis": [{
+          "labelColor": { "solid": { "color": "#9CA3AF" } },
+          "titleColor": { "solid": { "color": "#9CA3AF" } },
+          "fontFamily": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "fontSize": 10,
+          "gridlineShow": false
+        }],
+        "valueAxis": [{
+          "labelColor": { "solid": { "color": "#9CA3AF" } },
+          "titleColor": { "solid": { "color": "#9CA3AF" } },
+          "fontFamily": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "fontSize": 10,
+          "gridlineShow": true,
+          "gridlineColor": { "solid": { "color": "#26262B" } }
+        }],
+        "legend": [{
+          "show": true,
+          "position": "TopLeft",
+          "labelColor": { "solid": { "color": "#D4D4D8" } },
+          "fontFamily": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "fontSize": 10
+        }],
+        "visualHeader": [{
+          "background": { "solid": { "color": "#17171A" } },
+          "foreground": { "solid": { "color": "#9CA3AF" } },
+          "border": { "solid": { "color": "#26262B" } }
+        }],
+        "visualTooltip": [{
+          "titleFontColor": { "solid": { "color": "#9CA3AF" } },
+          "valueFontColor": { "solid": { "color": "#FFFFFF" } },
+          "background": { "solid": { "color": "#0B0B0D" } }
+        }]
+      }
+    },
+
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#0B0B0D" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0B0B0D" } }, "transparency": 0 }],
+        "outspacePane": [{
+          "backgroundColor": { "solid": { "color": "#17171A" } },
+          "foregroundColor": { "solid": { "color": "#FFFFFF" } },
+          "transparency": 0,
+          "border": true,
+          "borderColor": { "solid": { "color": "#26262B" } }
+        }],
+        "filterCard": [
+          {
+            "$id": "Available",
+            "backgroundColor": { "solid": { "color": "#1F1F23" } },
+            "foregroundColor": { "solid": { "color": "#D4D4D8" } },
+            "inputBoxColor": { "solid": { "color": "#0B0B0D" } },
+            "border": true,
+            "borderColor": { "solid": { "color": "#26262B" } }
+          },
+          {
+            "$id": "Applied",
+            "backgroundColor": { "solid": { "color": "#1F1F23" } },
+            "foregroundColor": { "solid": { "color": "#FFFFFF" } },
+            "inputBoxColor": { "solid": { "color": "#0B0B0D" } },
+            "border": true,
+            "borderColor": { "solid": { "color": "#F47230" } }
+          }
+        ]
+      }
+    },
+
+    "lineChart": {
+      "*": {
+        "lineStyles": [{ "strokeWidth": 3, "lineStyle": "solid", "showMarker": false }]
+      }
+    },
+
+    "slicer": {
+      "*": {
+        "header": [{
+          "fontColor": { "solid": { "color": "#9CA3AF" } },
+          "fontFamily": "'DM Sans Medium', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+          "textSize": 10
+        }],
+        "items": [{
+          "fontColor": { "solid": { "color": "#FFFFFF" } },
+          "background": { "solid": { "color": "#17171A" } },
+          "fontFamily": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "textSize": 11
+        }]
+      }
+    },
+
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{
+          "fontColor": { "solid": { "color": "#9CA3AF" } },
+          "backColor": { "solid": { "color": "#17171A" } },
+          "fontFamily": "'DM Sans Medium', 'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+          "fontSize": 10
+        }],
+        "values": [{
+          "fontColorPrimary": { "solid": { "color": "#FFFFFF" } },
+          "backColorPrimary": { "solid": { "color": "#17171A" } },
+          "fontColorSecondary": { "solid": { "color": "#FFFFFF" } },
+          "backColorSecondary": { "solid": { "color": "#1D1D21" } },
+          "fontFamily": "'DM Sans', 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "fontSize": 11
+        }],
+        "grid": [{
+          "gridHorizontal": true,
+          "gridHorizontalColor": { "solid": { "color": "#26262B" } },
+          "gridVertical": false,
+          "outlineColor": { "solid": { "color": "#26262B" } }
+        }]
+      }
+    },
+
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}

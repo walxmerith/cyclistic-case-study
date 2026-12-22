@@ -4,7 +4,7 @@
 
 Это учебный проект: итоговая работа (capstone) курса Google Data Analytics.
 
-**Статус:** дашборд и презентация готовы, осталось оформить рекомендации отдельным документом.
+**Статус:** проект завершён, пройдены все шесть этапов курса.
 
 ## Задача
 
@@ -73,11 +73,13 @@ Cyclistic — это вымышленный сервис проката вело
 
 *Описание: длительность поездок. Чаще всего обе группы катаются 4–6 минут, но длинных поездок у обычных пользователей больше.*
 
-Самые популярные станции обычных пользователей находятся у озера, пирса и музеев, а самые популярные станции подписчиков в деловом центре. В топ-20 у двух групп совпадают только 6 станций.
+Расстояние отличается меньше, чем время: медиана 1,79 км против 1,63. На электровелосипеде обе группы проезжают одинаковые 1,82 км, однако обычный пользователь тратит на них 10,3 минуты, а подписчик 8,3. Получается, что обычные пользователи катаются медленнее.
+
+Самые популярные станции обычных пользователей находятся у озера, пирса и музеев, а самые популярные станции подписчиков в деловом центре. В топ-20 у двух групп совпадают только 6 станций. Самые частые маршруты подписчиков неожиданно оказались в 10 километрах от центра, вокруг Чикагского университета.
 
 При этом 20,3% поездок обычных пользователей похожи на дорогу на работу: будний день, час пик, не дольше 20 минут. Тому, кто регулярно катается так на электровелосипеде, подписка окупится за 46 поездок в год. С апреля по октябрь это примерно полторы поездки в неделю. Расчёт можно посмотреть в [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ).
 
-Файлы: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql), [sql/08_how.sql](sql/08_how.sql), [sql/09_where.sql](sql/09_where.sql), [sql/10_segment.sql](sql/10_segment.sql), [sql/11_economics.sql](sql/11_economics.sql), [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb), [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)
+Файлы: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql), [sql/08_how.sql](sql/08_how.sql), [sql/09_where.sql](sql/09_where.sql), [sql/10_segment.sql](sql/10_segment.sql), [sql/11_economics.sql](sql/11_economics.sql), [sql/14_distance_routes.sql](sql/14_distance_routes.sql), [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb), [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)
 
 ### 5. Дашборд
 
@@ -99,15 +101,37 @@ Cyclistic — это вымышленный сервис проката вело
 
 Файлы: [презентация в PDF](presentation/cyclistic_presentation.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
 
+### 7. Рекомендации
+
+Составил три рекомендации для отдела маркетинга:
+
+1. Предлагать подписку в приложении тем, кто катается в будни в час пик.
+2. Начать в апреле, пока впереди весь сезон.
+3. Сразу после поездки показывать личный расчёт: сколько она стоила и сколько стоила бы с подпиской.
+
+Для каждой записал, на каких числах она основана и что может пойти не так. Подписка экономит деньги клиента, и компания их недополучит, поэтому сначала предлагаю пробный запуск (пилот) на двух случайных группах. В нём необходимо сравнить и продажи подписки, и выручку с клиента. Если пилот сработает, следующими стоит взять тех, кто катается каждые выходные.
+
+Файлы: [docs/06_act.md](docs/06_act.md), [sql/15_act.sql](sql/15_act.sql)
+
 ## Что дальше
 
-Осталось оформить три рекомендации для отдела маркетинга отдельным документом.
+Данные охватывают 12 месяцев, и по ним не видно, повторяется ли сезон из года в год. Следующим шагом я бы сравнил их с прошлыми годами и погодой: архивы Divvy открыты, а запросы для них почти не придётся менять.
+
+## Как повторить
+
+1. Скачать со страницы [divvybikes.com/system-data](https://divvybikes.com/system-data) 12 архивов, с ноября 2025 года по октябрь 2026 года, и распаковать CSV-файлы в папку `data/raw/`.
+2. Установить ClickHouse (в Windows через WSL) и запустить его с постоянной базой: `clickhouse local --path ~/clickhouse/db`.
+3. В файлах `sql/01`, `sql/04` и `sql/12` заменить путь к папке проекта на свой.
+4. Запустить файлы из папки `sql/` по порядку. Файлы 01–03 проверяют исходные данные, 04–06 загружают и очищают их, 07–11 и 13–15 считают результаты. Файл 12 сохраняет таблицы для Power BI, его можно пропустить: готовые таблицы лежат в `data/powerbi/`.
+5. Для ноутбука выгрузить очищенную таблицу в Parquet, запрос есть в его первой ячейке. Необходимы библиотеки pandas, pyarrow, matplotlib и scipy.
+
+После очистки должно остаться 6 129 169 поездок.
 
 ## Структура репозитория
 
 | Папка | Что внутри |
 |---|---|
-| `docs/` | описание каждого этапа: задача, данные, очистка, анализ, дашборд и презентация |
+| `docs/` | описание каждого этапа: задача, данные, очистка, анализ, дашборд и презентация, рекомендации |
 | `sql/` | запросы |
 | `notebooks/` | ноутбук Jupyter с расчётами на Python |
 | `images/` | графики и скриншоты |
@@ -123,7 +147,7 @@ Cyclistic — это вымышленный сервис проката вело
 
 This is a study project: the capstone of the Google Data Analytics course.
 
-**Status:** the dashboard and the presentation are ready, the recommendations still have to be written up as a separate document.
+**Status:** the project is finished, all six stages of the course are done.
 
 ## Task
 
@@ -192,11 +216,13 @@ Casual rides are longer: the median is 11.1 minutes against 8.7 for members. I c
 
 *Description: ride duration. Rides of 4–6 minutes are the most common in both groups, but casual riders take more long rides.*
 
-The most popular casual stations are near the lake, the pier and the museums, and the most popular member stations are in the business district. Only 6 stations are in the top 20 of both groups.
+The distance differs less than the time: the median is 1.79 km against 1.63. On an e-bike both groups cover the same 1.82 km, but a casual rider needs 10.3 minutes for it and a member 8.3. So casual riders ride more slowly.
+
+The most popular casual stations are near the lake, the pier and the museums, and the most popular member stations are in the business district. Only 6 stations are in the top 20 of both groups. The most popular member routes were a surprise: they are 10 km away from the center, around the University of Chicago.
 
 At the same time, 20.3% of casual rides look like a trip to work: a weekday, rush hour, no longer than 20 minutes. For someone who regularly rides an e-bike this way, the membership pays off after 46 rides a year. From April to October that is about one and a half rides a week. The calculation is in [Google Sheets](https://docs.google.com/spreadsheets/d/1FPRLT6TwNDjSO_3SpfiXj70Azfu3HwWpu5DLDOzSKzQ).
 
-Files: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql), [sql/08_how.sql](sql/08_how.sql), [sql/09_where.sql](sql/09_where.sql), [sql/10_segment.sql](sql/10_segment.sql), [sql/11_economics.sql](sql/11_economics.sql), [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb), [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)
+Files: [docs/04_analyze.md](docs/04_analyze.md), [sql/07_when.sql](sql/07_when.sql), [sql/08_how.sql](sql/08_how.sql), [sql/09_where.sql](sql/09_where.sql), [sql/10_segment.sql](sql/10_segment.sql), [sql/11_economics.sql](sql/11_economics.sql), [sql/14_distance_routes.sql](sql/14_distance_routes.sql), [notebooks/01_duration_and_timing.ipynb](notebooks/01_duration_and_timing.ipynb), [excel/membership_calculator.xlsx](excel/membership_calculator.xlsx)
 
 ### 5. Dashboard
 
@@ -218,15 +244,37 @@ Before the presentation I checked my conclusions once again. Rides that look lik
 
 Files: [presentation in PDF](presentation/cyclistic_presentation_en.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
 
+### 7. Recommendations
+
+I wrote three recommendations for the marketing department:
+
+1. Offer the membership in the app to people who ride at weekday rush hours.
+2. Start in April, with the whole season ahead.
+3. Show a personal calculation right after a ride: what it cost and what it would cost with a membership.
+
+For each one I noted the numbers behind it and what can go wrong. The membership saves the customer's money, and the company earns less, so I suggest a test launch (a pilot) with two random groups first. It has to compare both membership sales and revenue per customer. If the pilot works, the next audience is people who ride every weekend.
+
+Files: [docs/06_act.md](docs/06_act.md), [sql/15_act.sql](sql/15_act.sql)
+
 ## What is next
 
-Three recommendations for the marketing department still have to be written up as a separate document.
+The data covers 12 months, so it does not show whether the season repeats from year to year. As a next step I would compare it with previous years and the weather: the Divvy archives are open, and the queries would hardly need any changes.
+
+## How to reproduce
+
+1. Download 12 archives, from November 2025 to October 2026, from [divvybikes.com/system-data](https://divvybikes.com/system-data) and unpack the CSV files into `data/raw/`.
+2. Install ClickHouse (on Windows through WSL) and start it with a persistent database: `clickhouse local --path ~/clickhouse/db`.
+3. In `sql/01`, `sql/04` and `sql/12` replace the path to the project folder with your own.
+4. Run the files from `sql/` in order. Files 01–03 check the source data, 04–06 load and clean it, 07–11 and 13–15 calculate the results. File 12 saves the tables for Power BI and can be skipped: the tables are already in `data/powerbi/`.
+5. For the notebook, export the clean table to Parquet, the query is in its first cell. It needs pandas, pyarrow, matplotlib and scipy.
+
+After cleaning there should be 6,129,169 rides.
 
 ## Repository structure
 
 | Folder | What is inside |
 |---|---|
-| `docs/` | every stage described in Russian: task, data, cleaning, analysis, dashboard and presentation |
+| `docs/` | every stage described in Russian: task, data, cleaning, analysis, dashboard and presentation, recommendations |
 | `sql/` | queries |
 | `notebooks/` | Jupyter notebook with Python calculations |
 | `images/` | charts and screenshots |

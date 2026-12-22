@@ -67,7 +67,7 @@ Cyclistic — это вымышленный сервис проката вело
 
 *Описание: поездки по часам в будние дни. У подписчиков (Members) два пика, утренний и вечерний, у обычных пользователей (Casual riders) только вечерний.*
 
-Поездки обычных пользователей длиннее: медиана 11,1 минуты против 8,7 минуты у подписчиков. Этот результат я сверил в Python и проверил тестом Манна — Уитни. Разница статистически значима, но небольшая: если сравнить две случайные поездки, поездка обычного пользователя окажется длиннее в 59% случаев.
+Поездки обычных пользователей длиннее: медиана 11,1 минуты против 8,7 минуты у подписчиков. Результат я сверил в Python и проверил тестом Манна — Уитни. Разница статистически значима, но небольшая: если сравнить две случайные поездки, поездка обычного пользователя окажется длиннее в 59% случаев.
 
 ![Длительность поездок](images/ride_duration.png)
 
@@ -95,7 +95,7 @@ Cyclistic — это вымышленный сервис проката вело
 
 ### 6. Проверка выводов и презентация
 
-Перед презентацией ещё раз проверил свои выводы. Поездки, похожие на дорогу на работу, начинаются по всему городу: на десять самых популярных станций приходится только 7,1% из них. Поэтому предлагать подписку лучше в приложении, а реклама на станциях может быть вторым каналом. Кроме того, 70% таких поездок приходится на вечер, и часть из них может оказаться обычной прогулкой. Это указано в ограничениях.
+Перед презентацией ещё раз проверил свои выводы. Поездки, похожие на дорогу на работу, начинаются по всему городу: на десять самых популярных станций приходится только 7,1% из них. Поэтому предлагать подписку лучше в приложении, а реклама на станциях может быть вторым каналом. Кроме того, 70% таких поездок приходится на вечер, и часть из них может оказаться обычной прогулкой. Оговорка есть в ограничениях.
 
 Файлы: [презентация в PDF](presentation/cyclistic_presentation.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
 
@@ -113,7 +113,7 @@ Cyclistic — это вымышленный сервис проката вело
 | `images/` | графики и скриншоты |
 | `excel/` | калькулятор окупаемости подписки |
 | `powerbi/` | дашборд Power BI, таблицы для него лежат в `data/powerbi/` |
-| `presentation/` | презентация в PDF |
+| `presentation/` | презентация в PDF на русском и английском |
 
 ---
 
@@ -127,19 +127,23 @@ This is a study project: the capstone of the Google Data Analytics course.
 
 ## Task
 
-Cyclistic is a fictional bike-share company in Chicago. The marketing director wants to turn casual riders (people who use single rides and day passes) into annual members. To plan the campaign, I need to understand how casual riders and members used the bikes differently over the last 12 months: when they ride, for how long, on which bikes, where, and what share of casual rides looks like a member's trip to work.
+Cyclistic is a fictional bike-share company in Chicago. The marketing director wants to turn casual riders (people who buy single rides and day passes) into annual members. To plan the ad campaign, I need to understand how casual riders and members used the bikes differently over the last 12 months: when they ride, for how long, on which bikes, where, and what share of casual rides looks like a member's trip to work.
 
-The full problem statement, metrics, hypotheses and limitations are in [docs/01_ask.md](docs/01_ask.md) (in Russian).
+The full problem statement, metrics, hypotheses and limitations: [docs/01_ask.md](docs/01_ask.md) (in Russian).
 
 ## Presentation
 
-[Open the presentation in PDF, 20 slides, in Russian](presentation/cyclistic_presentation.pdf)
+[![Presentation cover](images/presentation_cover_en.jpg)](presentation/cyclistic_presentation_en.pdf)
 
-One casual ride in five looks like a trip to work, which makes 438 thousand rides a year. For someone who rides like this regularly, the membership pays off after 46 rides a year. That is why I suggest starting the campaign with these riders: launch it in April, show the offer in the app and first compare the results in two random groups.
+[Open the presentation in PDF, 20 slides](presentation/cyclistic_presentation_en.pdf)
+
+One casual ride in five looks like a trip to work, which adds up to 438 thousand rides a year. For someone who rides like this regularly, the membership pays off after 46 rides a year. That is why I suggest starting the ad campaign with these riders: launch it in April, show the offer in the app and first compare the results in two random groups.
+
+![Six slides from the presentation](images/presentation_slides_en.png)
 
 ## Data
 
-The trip data is published by [Divvy](https://divvybikes.com/system-data), the bike-share and micromobility system of Chicago. I took 12 monthly files from November 2025 to October 2026, about 6.3 million rows in total. The CSV files are not included in the repository.
+The trip data is published by [Divvy](https://divvybikes.com/system-data), the bike-share and micromobility system of Chicago. I took 12 monthly files from November 2025 to October 2026, about 6.3 million rows in total. The CSV files themselves are not included in the repository.
 
 ## Tools used
 
@@ -154,7 +158,7 @@ The trip data is published by [Divvy](https://divvybikes.com/system-data), the b
 
 ### 1. Problem statement
 
-I defined the business task, chose the metrics and wrote down three hypotheses to test.
+I defined the business task, chose the metrics and wrote down three hypotheses to test on the data.
 
 File: [docs/01_ask.md](docs/01_ask.md)
 
@@ -176,9 +180,17 @@ Files: [docs/03_process.md](docs/03_process.md), [sql/05_problems.sql](sql/05_pr
 
 ### 4. Analysis
 
-Casual riders depend on the season more: they ride 10.7 times more in summer than in winter, while for members the difference is 3.9 times. Weekends account for 37.6% of casual rides and 23.7% of member rides. On weekdays members have two peaks, at 8:00 and 17:00, and casual riders have only the evening one.
+Casual riders depend on the season more: they ride 10.7 times more in summer than in winter, while for members the difference is 3.9 times. Weekends account for 37.6% of casual rides and 23.7% of member rides.
+
+![Rides by hour on weekdays](images/weekday_hours.png)
+
+*Description: rides by hour on weekdays. Members have two peaks, in the morning and in the evening. Casual riders have only the evening one.*
 
 Casual rides are longer: the median is 11.1 minutes against 8.7 for members. I checked this result in Python and ran a Mann-Whitney test. The difference is statistically significant but small: if you compare two random rides, the casual one is longer in 59% of cases.
+
+![Ride duration](images/ride_duration.png)
+
+*Description: ride duration. Rides of 4–6 minutes are the most common in both groups, but casual riders take more long rides.*
 
 The most popular casual stations are near the lake, the pier and the museums, and the most popular member stations are in the business district. Only 6 stations are in the top 20 of both groups.
 
@@ -204,7 +216,7 @@ Files: [powerbi/cyclistic_dashboard.pbix](powerbi/cyclistic_dashboard.pbix), [da
 
 Before the presentation I checked my conclusions once again. Rides that look like a trip to work start all over the city: the ten most popular stations account for only 7.1% of them. So it is better to offer the membership in the app, and ads at stations can be the second channel. Besides, 70% of these rides are in the evening, and some of them may be ordinary leisure rides. This is listed among the limitations.
 
-Files: [presentation in PDF](presentation/cyclistic_presentation.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
+Files: [presentation in PDF](presentation/cyclistic_presentation_en.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
 
 ## What is next
 
@@ -220,4 +232,4 @@ Three recommendations for the marketing department still have to be written up a
 | `images/` | charts and screenshots |
 | `excel/` | membership break-even calculator |
 | `powerbi/` | Power BI dashboard, its tables are in `data/powerbi/` |
-| `presentation/` | presentation in PDF |
+| `presentation/` | presentation in PDF, in Russian and in English |

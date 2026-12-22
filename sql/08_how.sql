@@ -37,7 +37,7 @@ ORDER BY member_casual, weekend;
 -- 3. Share of rides by duration band inside each group (%)
 -- Result: members - <10 min 57.3, 10-30 min 37.3, 30-60 min 4.7, 60+ min 0.6
 --         casual  - <10 min 44.9, 10-30 min 41.9, 30-60 min 9.3, 60+ min 3.8
--- Conclusion: rides of 30+ min - casual 13.1%, members 5.3% (2.5 times); 60+ min - 6 times.
+-- Conclusion: share of rides of 30+ min - casual 13.2%, members 5.4% (2.5 times); 60+ min - 6 times.
 SELECT
     member_casual,
     round(countIf(ride_length_min < 10) / count() * 100, 1) AS under_10,
@@ -67,7 +67,7 @@ ORDER BY member_casual, rideable_type;
 
 
 -- 5. Round trips: start and end at the same station (only rides with both stations known)
--- Result: casual 7.4% of 1,429,776 rides, members 2.2% of 2,708,823 rides (3.4 times).
+-- Result: casual 7.4% of 1,429,776 rides, members 2.2% of 2,708,823 rides (3.3 times).
 -- Limitation: rides without stations (e-bikes parked outside stations) are not covered.
 SELECT
     member_casual,

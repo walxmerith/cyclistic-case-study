@@ -33,8 +33,8 @@ GROUP BY member_casual;
 -- 2. Casual riders by month
 -- Result: highest share in January (29.8%, but only 7,120 rides);
 --   most rides in July (67,357, share 19.5%). April: 31,944 rides, share 25.2%.
--- Conclusion: in winter tourists and leisure riders disappear and commuters remain, so the share
---   rises while the volume is tiny. Share and count peak in different months.
+-- Conclusion: in winter there are far fewer leisure rides, so the share rises while the volume
+--   is tiny. Share and count peak in different months.
 SELECT
     ride_month,
     count() AS casual_rides,
@@ -51,7 +51,7 @@ ORDER BY ride_month;
 -- Result: winter - median 7.7 min, 73.8% on weekdays, 28.2% commute-like (91,035 rides);
 --         summer - median 12.0 min, 61.8% on weekdays, 18.9% commute-like (978,197 rides).
 -- Conclusion: winter casual rides look like member rides: short, on weekdays, at rush hours.
---   Tourists rarely come to Chicago in winter, so this is a core of local casual riders.
+--   There are fewer tourists in winter, so these are probably locals (no rider ID to check it).
 SELECT
     multiIf(toMonth(ride_month) IN (12, 1, 2), 'winter', toMonth(ride_month) IN (6, 7, 8), 'summer', 'other') AS season,
     count() AS rides,
@@ -66,11 +66,11 @@ ORDER BY season;
 
 -- 4. Where commute-like casual rides start
 -- Result: Navy Pier 4,502, Wells St & Hubbard St 2,616, Canal St & Madison St 2,566,
---   DuSable Lake Shore Dr & Monroe St 2,313, Clinton St & Washington Blvd 2,299,
---   Kingsbury St & Kinzie St 2,197, Wells St & Huron St 2,140, Wells St & Elm St 2,120,
+--   DuSable Lake Shore Dr & Monroe St 2,313, Clinton St & Washington Blvd 2 (2,299),
+--   Kingsbury St & Kinzie St 1 (2,197), Wells St & Huron St 2,140, Wells St & Elm St 2,120,
 --   Michigan Ave & Oak St 2,116, Clinton St & Madison St 2,099.
--- Conclusion: 8 of these 10 stations are in the members' top 20 (A3): commuting casual riders start
---   in the business district, where members ride.
+-- Conclusion: 8 of these 10 stations are in the members' top 20 (A3): seven in or near the business
+--   district, plus Navy Pier. Commuting casual riders use the same popular stations as members.
 SELECT
     start_station_name,
     count() AS rides

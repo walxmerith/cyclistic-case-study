@@ -28,7 +28,7 @@ ORDER BY ride_month;
 
 -- 2. Seasonality inside each group (share of the group's own rides)
 -- Result: summer (Jun-Aug) - members 36.7%, casual 45.3%; winter (Dec-Feb) - members 9.5%, casual 4.2%.
---   Summer vs winter: casual riders 10.8 times, members 3.9 times.
+--   Summer vs winter: casual riders 10.7 times, members 3.9 times.
 -- Conclusion: casual riding depends on the season much more strongly. H1 (summer) confirmed.
 SELECT
     member_casual,

@@ -52,8 +52,8 @@ LIMIT 10;
 -- 4. Concentration: share of each group's rides that start at its top 10 / top 20 stations
 -- row_number() numbers stations inside each group by number of rides.
 -- Result: casual top 10 = 11.5%, top 20 = 16.7%; members top 10 = 6.2%, top 20 = 11.1%.
--- Conclusion: casual riders gather at few places (their top 10 gives more than the members' top 20),
---   so ads at a few stations reach a large part of them. Members are spread across the city.
+-- Conclusion: casual riders gather at few places (their top 10 gives more than the members' top 20):
+--   ten stations give about one casual ride in nine. Members are spread across the city.
 SELECT
     member_casual,
     round(sumIf(rides, rn <= 10) / sum(rides) * 100, 1) AS top10_pct,

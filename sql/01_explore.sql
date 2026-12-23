@@ -1,6 +1,7 @@
 -- 01_explore.sql
 -- Phase: Prepare. First look at the raw data: how many rides, how they are spread over months.
 -- Tool: clickhouse local (ClickHouse 26.12), reading the CSV files directly with file().
+-- Start it from the project folder: all paths in the queries are relative to it.
 -- Data: Divvy trip data, 12 monthly files, Nov 2025 - Oct 2026, folder data/raw/ (not in the repo).
 -- Analysis period: rides that STARTED between 2025-11-01 and 2026-10-31.
 
@@ -12,7 +13,7 @@
 
 CREATE OR REPLACE VIEW trips AS
 SELECT *, _file
-FROM file('/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/raw/*.csv', CSVWithNames);
+FROM file('data/raw/*.csv', CSVWithNames);
 
 
 -- 1. Total number of rows in all files

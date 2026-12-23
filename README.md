@@ -67,7 +67,7 @@ Cyclistic — это вымышленный сервис проката вело
 
 *Описание: поездки по часам в будние дни. У подписчиков (Members) два пика, утренний и вечерний, у обычных пользователей (Casual riders) только вечерний.*
 
-Поездки обычных пользователей длиннее: медиана 11,1 минуты против 8,7 минуты у подписчиков. Результат я сверил в Python и проверил тестом Манна — Уитни. Разница статистически значима, но небольшая: если сравнить две случайные поездки, поездка обычного пользователя окажется длиннее в 59% случаев.
+Поездки обычных пользователей длиннее: медиана 11,1 минуты против 8,7 минуты у подписчиков. Результат я сверил в Python и проверил тестом Манна — Уитни. Разница статистически значима, но небольшая: если сравнить две случайные поездки, поездка обычного пользователя окажется длиннее в 59% случаев. Зимой она пропадает: в январе медианы 7,1 и 7,2 минуты.
 
 ![Длительность поездок](images/ride_duration.png)
 
@@ -97,9 +97,11 @@ Cyclistic — это вымышленный сервис проката вело
 
 ### 6. Проверка выводов и презентация
 
-Перед презентацией ещё раз проверил свои выводы. Поездки, похожие на дорогу на работу, начинаются по всему городу: на десять самых популярных станций приходится только 7,1% из них. Поэтому предлагать подписку лучше в приложении, а реклама на станциях может быть вторым каналом. Кроме того, 70% таких поездок приходится на вечер, и часть из них может оказаться обычной прогулкой. Оговорка есть в ограничениях.
+Перед презентацией ещё раз проверил свои выводы. Поездки, похожие на дорогу на работу, начинаются по всему городу: на десять самых популярных станций приходится только 7,1% из них. Поэтому предлагать подписку лучше в приложении, а реклама на станциях может быть вторым каналом. Кроме того, 70% таких поездок приходится на вечер, и часть из них может оказаться обычной прогулкой.
 
-Файлы: [презентация в PDF](presentation/cyclistic_presentation.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
+Чтобы проверить это, я применил то же правило к выходным дням, когда на работу ездят немногие. У подписчиков таких поездок в выходной день в 2,2 раза меньше, чем в будний, а у обычных пользователей почти столько же: 1 527 против 1 685. Значит, в 438 тысяч попали и короткие прогулки, поэтому людей для пилота необходимо отбирать по числу поездок в месяц, а не по одной поездке.
+
+Файлы: [презентация в PDF](presentation/cyclistic_presentation.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql), [sql/16_final_checks.sql](sql/16_final_checks.sql)
 
 ### 7. Рекомендации
 
@@ -120,10 +122,9 @@ Cyclistic — это вымышленный сервис проката вело
 ## Как повторить
 
 1. Скачать со страницы [divvybikes.com/system-data](https://divvybikes.com/system-data) 12 архивов, с ноября 2025 года по октябрь 2026 года, и распаковать CSV-файлы в папку `data/raw/`.
-2. Установить ClickHouse (в Windows через WSL) и запустить его с постоянной базой: `clickhouse local --path ~/clickhouse/db`.
-3. В файлах `sql/01`, `sql/04` и `sql/12` заменить путь к папке проекта на свой.
-4. Запустить файлы из папки `sql/` по порядку. Файлы 01–03 проверяют исходные данные, 04–06 загружают и очищают их, 07–11 и 13–15 считают результаты. Файл 12 сохраняет таблицы для Power BI, его можно пропустить: готовые таблицы лежат в `data/powerbi/`.
-5. Для ноутбука выгрузить очищенную таблицу в Parquet, запрос есть в его первой ячейке. Необходимы библиотеки pandas, pyarrow, matplotlib и scipy.
+2. Установить ClickHouse (в Windows через WSL) и запустить его из папки проекта с постоянной базой: `clickhouse local --path ~/clickhouse/db`.
+3. Запустить файлы из папки `sql/` по порядку в одной сессии. Менять в них ничего не нужно, пути указаны от папки проекта. Файлы 01–03 проверяют исходные данные, 04–06 загружают и очищают их, 07–11 и 13–16 считают результаты. Файл 12 сохраняет таблицы для Power BI, его можно пропустить: готовые таблицы лежат в `data/powerbi/`.
+4. Для ноутбука установить библиотеки (`pip install -r requirements.txt`), создать папку `data/processed/` и выгрузить в неё очищенную таблицу. Запрос для выгрузки есть в первой ячейке ноутбука.
 
 После очистки должно остаться 6 129 169 поездок.
 
@@ -138,6 +139,7 @@ Cyclistic — это вымышленный сервис проката вело
 | `excel/` | калькулятор окупаемости подписки |
 | `powerbi/` | дашборд Power BI, таблицы для него лежат в `data/powerbi/` |
 | `presentation/` | презентация в PDF на русском и английском |
+| `requirements.txt` | библиотеки Python для ноутбука |
 
 ---
 
@@ -210,7 +212,7 @@ Casual riders depend on the season more: they ride 10.7 times more in summer tha
 
 *Description: rides by hour on weekdays. Members have two peaks, in the morning and in the evening. Casual riders have only the evening one.*
 
-Casual rides are longer: the median is 11.1 minutes against 8.7 for members. I checked this result in Python and ran a Mann-Whitney test. The difference is statistically significant but small: if you compare two random rides, the casual one is longer in 59% of cases.
+Casual rides are longer: the median is 11.1 minutes against 8.7 for members. I checked this result in Python and ran a Mann-Whitney test. The difference is statistically significant but small: if you compare two random rides, the casual one is longer in 59% of cases. It disappears in winter: in January the medians are 7.1 and 7.2 minutes.
 
 ![Ride duration](images/ride_duration.png)
 
@@ -240,9 +242,11 @@ Files: [powerbi/cyclistic_dashboard.pbix](powerbi/cyclistic_dashboard.pbix), [da
 
 ### 6. Checking the conclusions and the presentation
 
-Before the presentation I checked my conclusions once again. Rides that look like a trip to work start all over the city: the ten most popular stations account for only 7.1% of them. So it is better to offer the membership in the app, and ads at stations can be the second channel. Besides, 70% of these rides are in the evening, and some of them may be ordinary leisure rides. This is listed among the limitations.
+Before the presentation I checked my conclusions once again. Rides that look like a trip to work start all over the city: the ten most popular stations account for only 7.1% of them. So it is better to offer the membership in the app, and ads at stations can be the second channel. Besides, 70% of these rides are in the evening, and some of them may be ordinary leisure rides.
 
-Files: [presentation in PDF](presentation/cyclistic_presentation_en.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql)
+To check this, I applied the same rule to weekends, when few people go to work. Members make 2.2 times fewer such rides on a weekend day than on a weekday, while casual riders make almost as many: 1,527 against 1,685. So the 438 thousand also include short leisure rides, and people for the pilot have to be chosen by the number of rides a month, not by a single ride.
+
+Files: [presentation in PDF](presentation/cyclistic_presentation_en.pdf), [docs/05_share.md](docs/05_share.md), [sql/13_presentation.sql](sql/13_presentation.sql), [sql/16_final_checks.sql](sql/16_final_checks.sql)
 
 ### 7. Recommendations
 
@@ -263,10 +267,9 @@ The data covers 12 months, so it does not show whether the season repeats from y
 ## How to reproduce
 
 1. Download 12 archives, from November 2025 to October 2026, from [divvybikes.com/system-data](https://divvybikes.com/system-data) and unpack the CSV files into `data/raw/`.
-2. Install ClickHouse (on Windows through WSL) and start it with a persistent database: `clickhouse local --path ~/clickhouse/db`.
-3. In `sql/01`, `sql/04` and `sql/12` replace the path to the project folder with your own.
-4. Run the files from `sql/` in order. Files 01–03 check the source data, 04–06 load and clean it, 07–11 and 13–15 calculate the results. File 12 saves the tables for Power BI and can be skipped: the tables are already in `data/powerbi/`.
-5. For the notebook, export the clean table to Parquet, the query is in its first cell. It needs pandas, pyarrow, matplotlib and scipy.
+2. Install ClickHouse (on Windows through WSL) and start it from the project folder with a persistent database: `clickhouse local --path ~/clickhouse/db`.
+3. Run the files from `sql/` in order in one session. Nothing has to be changed in them, the paths are relative to the project folder. Files 01–03 check the source data, 04–06 load and clean it, 07–11 and 13–16 calculate the results. File 12 saves the tables for Power BI and can be skipped: the tables are already in `data/powerbi/`.
+4. For the notebook, install the libraries (`pip install -r requirements.txt`), create the folder `data/processed/` and export the clean table into it. The export query is in the first cell of the notebook.
 
 After cleaning there should be 6,129,169 rides.
 
@@ -281,3 +284,4 @@ After cleaning there should be 6,129,169 rides.
 | `excel/` | membership break-even calculator |
 | `powerbi/` | Power BI dashboard, its tables are in `data/powerbi/` |
 | `presentation/` | presentation in PDF, in Russian and in English |
+| `requirements.txt` | Python libraries for the notebook |

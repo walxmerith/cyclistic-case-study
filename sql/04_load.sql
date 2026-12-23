@@ -4,9 +4,8 @@
 -- Why: until now every query read 1.3 GB of CSV text from disk (5-7 sec per query),
 -- and everything we created disappeared after exit.
 --
--- How to start ClickHouse from now on (in Ubuntu):
---   cd ~/clickhouse
---   ./clickhouse local --path ~/clickhouse/db
+-- How to start ClickHouse from now on (in Ubuntu, from the project folder):
+--   ~/clickhouse/clickhouse local --path ~/clickhouse/db
 -- --path keeps databases and tables between sessions. The folder is inside Linux,
 -- because reading the Windows disk (/mnt/c) from Linux is slower.
 --
@@ -56,7 +55,7 @@ SELECT
     start_station_name, start_station_id, end_station_name, end_station_id,
     start_lat, start_lng, end_lat, end_lng,
     member_casual, _file
-FROM file('/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/raw/*.csv', CSVWithNames);
+FROM file('data/raw/*.csv', CSVWithNames);
 
 
 -- 4. Check: every row is loaded

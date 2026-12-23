@@ -160,7 +160,14 @@
           "gridHorizontalColor": { "solid": { "color": "#26262B" } },
           "gridVertical": false,
           "outlineColor": { "solid": { "color": "#26262B" } }
-        }]
+        }],
+        "actionButtonSection": [{ "show": false }]
+      }
+    },
+
+    "cardVisual": {
+      "*": {
+        "outline": [{ "$id": "default", "show": false }]
       }
     },
 

@@ -8,6 +8,7 @@
 --   - in companies BI tools usually read prepared marts, not raw data.
 -- Each mart is grouped exactly for the charts it feeds. Checks: the sum of rides in
 -- mart_rides and mart_duration is 6,129,169; in mart_stations 4,913,064 (rides with a start station).
+-- TRUNCATE overwrites a file that already exists, so the queries can be run again.
 
 
 -- 1. mart_rides: rides by month, weekday, hour, rider type, bike type and segment (9,503 rows)
@@ -18,7 +19,7 @@ SELECT
 FROM cyclistic.trips_seg
 GROUP BY ride_month, day_of_week, start_hour, member_casual, rideable_type, is_commute
 ORDER BY ride_month, day_of_week, start_hour
-INTO OUTFILE '/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/powerbi/mart_rides.csv'
+INTO OUTFILE 'data/powerbi/mart_rides.csv' TRUNCATE
 FORMAT CSVWithNames;
 
 
@@ -30,7 +31,7 @@ SELECT
 FROM cyclistic.trips_seg
 GROUP BY member_casual, rideable_type, minute_bin
 ORDER BY member_casual, rideable_type, minute_bin
-INTO OUTFILE '/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/powerbi/mart_duration.csv'
+INTO OUTFILE 'data/powerbi/mart_duration.csv' TRUNCATE
 FORMAT CSVWithNames;
 
 
@@ -48,7 +49,7 @@ SELECT * FROM
     GROUP BY member_casual, rideable_type
 )
 ORDER BY member_casual, rideable_type
-INTO OUTFILE '/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/powerbi/mart_medians.csv'
+INTO OUTFILE 'data/powerbi/mart_medians.csv' TRUNCATE
 FORMAT CSVWithNames;
 
 
@@ -60,5 +61,5 @@ FROM cyclistic.trips_seg
 WHERE start_station_name IS NOT NULL
 GROUP BY start_station_name, member_casual, is_commute
 ORDER BY rides DESC
-INTO OUTFILE '/mnt/c/Users/Admin/Documents/GitHub/cyclistic-case-study/data/powerbi/mart_stations.csv'
+INTO OUTFILE 'data/powerbi/mart_stations.csv' TRUNCATE
 FORMAT CSVWithNames;

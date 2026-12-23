@@ -14,11 +14,11 @@ Cyclistic — это вымышленный сервис проката вело
 
 ## Презентация
 
+Каждая пятая поездка обычного пользователя похожа на дорогу на работу, за год таких поездок набирается 438 тысяч. Если кататься так регулярно, подписка окупится за 46 поездок в год. Поэтому я предлагаю начать рекламную кампанию с этих пользователей: запустить её в апреле, показывать предложение в приложении и сначала сравнить результат на двух случайных группах.
+
 [![Обложка презентации](images/presentation_cover.jpg)](presentation/cyclistic_presentation.pdf)
 
 [Открыть презентацию в PDF, 20 слайдов](presentation/cyclistic_presentation.pdf)
-
-Каждая пятая поездка обычного пользователя похожа на дорогу на работу, за год таких поездок набирается 438 тысяч. Если кататься так регулярно, подписка окупится за 46 поездок в год. Поэтому я предлагаю начать рекламную кампанию с этих пользователей: запустить её в апреле, показывать предложение в приложении и сначала сравнить результат на двух случайных группах.
 
 ![Шесть слайдов из презентации](images/presentation_slides.png)
 
@@ -159,11 +159,11 @@ The full problem statement, metrics, hypotheses and limitations: [docs/01_ask.md
 
 ## Presentation
 
+One casual ride in five looks like a trip to work, which adds up to 438 thousand rides a year. For someone who rides like this regularly, the membership pays off after 46 rides a year. That is why I suggest starting the ad campaign with these riders: launch it in April, show the offer in the app and first compare the results in two random groups.
+
 [![Presentation cover](images/presentation_cover_en.jpg)](presentation/cyclistic_presentation_en.pdf)
 
 [Open the presentation in PDF, 20 slides](presentation/cyclistic_presentation_en.pdf)
-
-One casual ride in five looks like a trip to work, which adds up to 438 thousand rides a year. For someone who rides like this regularly, the membership pays off after 46 rides a year. That is why I suggest starting the ad campaign with these riders: launch it in April, show the offer in the app and first compare the results in two random groups.
 
 ![Six slides from the presentation](images/presentation_slides_en.png)
 

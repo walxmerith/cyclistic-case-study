@@ -1,0 +1,3 @@
+# Language bar on GitHub: all calculations in this project are written in SQL
+*.sql linguist-language=SQL linguist-detectable
+*.ipynb linguist-documentation

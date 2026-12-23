@@ -73,29 +73,45 @@ GROUP BY member_casual;
 
 
 -- 5. Stations in the top 20 of both groups
--- Result: 6 of 20 - Navy Pier, Wells St & Concord Ln, Clark St & Armitage Ave, Clark St & Lincoln Ave,
---   Wells St & Elm St, Wells St & Hubbard St.
+-- Two lists of 20 stations: c for casual riders, m for members. INNER JOIN keeps only the stations
+-- that are in both lists and puts the numbers of the two groups side by side.
+-- Result: 6 of 20 - Navy Pier (1st for casual riders, 13th for members), Wells St & Concord Ln (13th, 6th),
+--   Clark St & Armitage Ave (15th, 18th), Clark St & Lincoln Ave (17th, 20th), Wells St & Elm St (18th, 7th),
+--   Wells St & Hubbard St (20th, 9th).
 -- Conclusion: 14 of 20 top stations differ - the two groups mostly ride in different places.
+--   Navy Pier is the only common station in the casual top 10.
 WITH
     c AS (
-        SELECT start_station_name
+        SELECT
+            start_station_name,
+            count() AS rides,
+            row_number() OVER (ORDER BY count() DESC) AS place
         FROM cyclistic.trips_clean
         WHERE member_casual = 'casual' AND start_station_name IS NOT NULL
         GROUP BY start_station_name
-        ORDER BY count() DESC
+        ORDER BY rides DESC
         LIMIT 20
     ),
     m AS (
-        SELECT start_station_name
+        SELECT
+            start_station_name,
+            count() AS rides,
+            row_number() OVER (ORDER BY count() DESC) AS place
         FROM cyclistic.trips_clean
         WHERE member_casual = 'member' AND start_station_name IS NOT NULL
         GROUP BY start_station_name
-        ORDER BY count() DESC
+        ORDER BY rides DESC
         LIMIT 20
     )
-SELECT start_station_name
+SELECT
+    c.start_station_name AS station,
+    c.place AS casual_place,
+    m.place AS member_place,
+    c.rides AS casual_rides,
+    m.rides AS member_rides
 FROM c
-WHERE start_station_name IN (SELECT start_station_name FROM m);
+INNER JOIN m ON c.start_station_name = m.start_station_name
+ORDER BY casual_place;
 
 
 -- 6. Stations with the highest casual share (only stations with at least 5,000 rides,
